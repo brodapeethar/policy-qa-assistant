@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.index/
+.eval/
+.scratch/
+
+# 1.1 GB model binary: fetched by scripts/get_model.py, never committed.
+models/
+
+# Local secrets. There are none in this project, but the contract requires the
+# ignore rule so a stray key can never reach Git.
+.env

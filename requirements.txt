@@ -1,0 +1,24 @@
+# Direct dependencies, pinned to the versions this was built and tested with on
+# Ubuntu 24.04 / Python 3.12 / CPU only.
+#
+# Install torch BEFORE this file, from the CPU-only wheel index, otherwise pip
+# pulls the CUDA build (~2.5 GB of unused nvidia wheels):
+#
+#     pip install torch --index-url https://download.pytorch.org/whl/cpu
+#     pip install --no-binary llama-cpp-python -r requirements.txt
+#
+# llama-cpp-python has no prebuilt wheel for this platform and compiles llama.cpp
+# from source, which takes ~10 minutes and needs a C++ toolchain:
+#
+#     apt install build-essential python3-dev
+#
+# If a prebuilt wheel does resolve for your platform, plain `pip install -r
+# requirements.txt` works too; the source build is what this was tested with.
+#
+# If that build fails, see the note in the README's Setup section.
+fastapi==0.165.1
+uvicorn==0.55.0
+httpx==0.29.0
+numpy==2.5.5
+sentence-transformers==6.3.0
+llama-cpp-python==0.3.38
