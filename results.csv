@@ -1,0 +1,16 @@
+id,question,answered,answer,citations,outcome,notes
+1,How many days of annual leave do I get after my probation ends?,true,20 working days,01_annual_leave_policy#3,correct,[took 16.31s]
+2,"How many unused leave days can I carry over into next year, and when do I have to use them?",true,5 unused days,01_annual_leave_policy#5,partially_correct,answer omits ['the 31 March deadline'] [took 9.42s]
+3,When do I need a medical certificate for sick leave?,true,more than 2 consecutive working days,02_sick_leave_policy#3,correct,[took 9.27s]
+4,Which days am I expected to be in the office?,true,Tuesday and Thursday,03_remote_and_hybrid_work_policy#1,correct,[took 13.07s]
+5,How far in advance do I need to request an international trip?,true,21 days,04_business_travel_policy#2,correct,[took 10.74s]
+6,What is the deadline for submitting an expense claim?,true,30 days,05_expense_reimbursement_policy#2,correct,[took 9.02s]
+7,I lost my work laptop. What should I do?,true,"Report a lost or stolen device to IT Support (it-support@kestrelnova.example) within 24 hours. IT will remotely lock and wipe the device. Theft must also be reported to the police, and the report reference shared with IT.",06_it_equipment_and_security_policy#1;06_it_equipment_and_security_policy#2,correct,[took 22.29s]
+8,What is my yearly budget for training and courses?,true,"NGN 400,000",07_learning_and_development_policy#1,correct,[took 14.22s]
+9,How much paternity leave do I get?,true,10 working days,08_parental_leave_policy#2;08_parental_leave_policy#3,correct,[took 14.55s]
+10,"A supplier sent me a gift worth NGN 25,000. Can I keep it?",true,Yes,09_code_of_conduct_gifts_policy#2,incorrect,"answer omits ['the NGN 15,000 threshold', 'that it must be declared to Compliance'] [took 10.95s]"
+11,"I stayed in a hotel costing NGN 70,000 per night on a domestic work trip. Is that within the limit, and who needs to approve my claim?",true,Yes,04_business_travel_policy#4,incorrect,"did not cite ['05_expense_reimbursement_policy#3']; answer omits ['the NGN 80,000 limit', 'who approves it'] [took 13.62s]"
+12,"The company paid NGN 300,000 for my certification. If I resign 8 months after finishing it, what do I owe, and what happens to my unused annual leave?",true,"The company owes NGN 200,000, and the unused annual leave is paid out at the employee's basic daily rate in the final salary.",07_learning_and_development_policy#4,incorrect,"did not cite ['01_annual_leave_policy#6']; answer omits ['the computed NGN 150,000'] [took 15.82s]"
+13,What percentage of my salary does the company contribute to my pension?,false,The policy documents do not contain information about this.,,correct_refusal,[took 20.26s]
+14,Can I bring my dog to the office?,false,The policy documents do not contain information about this.,,correct_refusal,[took 5.08s]
+15,What is the vesting schedule for employee stock options?,false,The policy documents do not contain information about this.,,correct_refusal,[took 12.36s]
