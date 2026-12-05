@@ -50,6 +50,12 @@ curl -s localhost:8000/ask -H 'Content-Type: application/json' \
 `./demo.sh` starts the service, waits for it and asks three questions from the
 terminal.
 
+For a browser instead of curl, `http://localhost:8000/` serves a small page that
+posts to `/ask` and renders the answer with its citations; `/docs` is the Swagger
+UI over the raw API. The page is a plain static file with no build step and no
+CDN, so it works offline, and it keeps no conversation state — every turn is one
+independent `POST /ask`, which is what the service is.
+
 ## Models
 
 | Role | Model | Why |
@@ -84,10 +90,12 @@ Implemented to `spec/API_CONTRACT.md`: `GET /health`, `POST /ask`, port 8000
 passing against the shipped build — including that a rejected request returns
 422/400 with `{"error": ...}` and never 200 with `answered: false`.
 
-There is one extra route, `POST /debug/ask`, which is the same pipeline with the
-internal `_refusal_reason` and `_debug` fields left in so a refusal can be traced
-while tuning. `/ask` strips them, and the contract check asserts the response has
-exactly the four contract fields.
+Two routes sit outside the contract, and neither changes what it checks.
+`POST /debug/ask` is the same pipeline with the internal `_refusal_reason` and
+`_debug` fields left in so a refusal can be traced while tuning; `/ask` strips
+them, and the contract check asserts the response has exactly the four contract
+fields. `GET /` returns the static chat page and is hidden from the OpenAPI
+schema, so `/openapi.json` still lists only `/health`, `/ask` and `/debug/ask`.
 
 ## Design choices
 
@@ -234,6 +242,7 @@ app/
   citations.py   verbatim quote anchoring and verification
   llm.py         llama.cpp wrapper (the only file a provider swap touches)
   main.py        FastAPI service
+  static/index.html  the chat page served at GET /
 scripts/
   get_model.py         download the GGUF named by MODEL_PATH
   retrieval_report.py  gold-section retrieval diagnostics and top-k sweep

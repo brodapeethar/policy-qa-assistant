@@ -1,5 +1,8 @@
 """POST /ask service, shaped to API_CONTRACT.md.
 
+Routes: GET /health, POST /ask (contract), POST /debug/ask (tuning), and GET /
+serving static/index.html, a browser form over POST /ask.
+
 Error handling follows the contract's rule that a failed request must return an
 error status rather than 200 with answered:false: validation problems give 422,
 model backend problems give 500, and only a genuine "not in the documents"
@@ -7,11 +10,12 @@ outcome gives 200 with answered:false.
 """
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import numpy as np
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from .config import settings
 from .documents import load_corpus
@@ -21,6 +25,7 @@ from .store import VectorStore
 
 MAX_QUESTION_CHARS = 1000
 INTERNAL_FIELDS = ("_refusal_reason", "_debug")
+CHAT_PAGE = Path(__file__).resolve().parent / "static" / "index.html"
 
 
 def build_assistant() -> Assistant:
@@ -72,6 +77,13 @@ app = FastAPI(
 @app.get("/health")
 async def health() -> dict:
     return {"status": "ok"}
+
+
+@app.get("/", include_in_schema=False)
+async def chat_page() -> FileResponse:
+    """Browser UI over POST /ask. Hidden from the schema so the contract's two
+    endpoints stay the documented surface."""
+    return FileResponse(CHAT_PAGE)
 
 
 @app.post("/ask")
