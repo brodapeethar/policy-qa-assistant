@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Start the service, wait for it, ask three questions from the terminal.
-# Used for the demo recording; safe to re-run.
+# A quick end-to-end check; safe to re-run.
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")"
 . .venv/bin/activate
 
 PORT="${PORT:-8000}"
